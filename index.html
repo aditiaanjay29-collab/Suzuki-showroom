@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suzuki Showroom - Nazriel</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f4f6f9;
+color:#222;
+}
+
+#splash{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+#splash img{
+width:350px;
+max-width:85%;
+border-radius:20px;
+animation:intro 2.5s ease;
+}
+
+@keyframes intro{
+0%{
+opacity:0;
+transform:scale(.8);
+}
+100%{
+opacity:1;
+transform:scale(1);
+}
+}
+
+header{
+background:white;
+padding:20px;
+text-align:center;
+box-shadow:0 2px 15px rgba(0,0,0,.1);
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.logo{
+height:60px;
+}
+
+header h1{
+margin-top:10px;
+font-size:28px;
+color:#003a88;
+}
+
+.hero{
+padding:50px 20px;
+text-align:center;
+background:linear-gradient(135deg,#003a88,#0066ff);
+color:white;
+}
+
+.hero h2{
+font-size:40px;
+margin-bottom:15px;
+}
+
+.hero p{
+max-width:700px;
+margin:auto;
+font-size:18px;
+}
+
+.cars{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+padding:40px;
+}
+
+.card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+cursor:pointer;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+}
+
+.card h3{
+margin-bottom:10px;
+color:#003a88;
+}
+
+.card p{
+color:#666;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.85);
+overflow:auto;
+padding:30px;
+z-index:999;
+}
+
+.modal-content{
+background:white;
+max-width:1000px;
+margin:auto;
+border-radius:20px;
+padding:25px;
+position:relative;
+}
+
+.close{
+position:absolute;
+right:20px;
+top:10px;
+font-size:35px;
+cursor:pointer;
+}
+
+.modal-content img{
+width:100%;
+border-radius:15px;
+margin-top:15px;
+}
+
+.modal-content video{
+width:100%;
+border-radius:15px;
+margin-top:15px;
+}
+
+.sales{
+background:#003a88;
+color:white;
+padding:20px;
+border-radius:15px;
+margin:20px 0;
+}
+
+.sales a{
+display:inline-block;
+margin-top:10px;
+background:#25D366;
+color:white;
+padding:12px 20px;
+border-radius:10px;
+text-decoration:none;
+font-weight:bold;
+}
+
+footer{
+text-align:center;
+padding:30px;
+background:#111;
+color:white;
+margin-top:40px;
+}
+
+@media(max-width:768px){
+
+.hero h2{
+font-size:30px;
+}
+
+.card img{
+height:180px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div id="splash">
+<img src="nazriel.jpg" alt="Nazriel">
+</div>
+
+<header>
+<img src="suzuki-logo.png" class="logo">
+<h1>Suzuki Showroom</h1>
+</header>
+
+<section class="hero">
+<h2>Temukan Suzuki Impian Anda</h2>
+<p>
+Pilihan SUV dan MPV terbaik dari Suzuki dengan desain modern,
+fitur lengkap, dan performa yang siap menemani setiap perjalanan.
+</p>
+</section>
+
+<section class="cars">
+
+<div class="card" onclick="showCar('fronx')">
+<img src="Fronx.jpg">
+<div class="card-content">
+<h3>Suzuki Fronx</h3>
+<p>SUV Coupe modern dengan teknologi Suzuki Safety Support.</p>
+</div>
+</div>
+
+<div class="card" onclick="showCar('vitara')">
+<img src="Grandvitara.jpg">
+<div class="card-content">
+<h3>Grand Vitara</h3>
+<p>SUV premium dengan teknologi hybrid dan kabin mewah.</p>
+</div>
+</div>
+
+<div class="card" onclick="showCar('ertiga')">
+<img src="Ertiga.jpg">
+<div class="card-content">
+<h3>Ertiga</h3>
+<p>MPV keluarga nyaman, irit, dan cocok untuk perjalanan jauh.</p>
+</div>
+</div>
+
+<div class="card" onclick="showCar('xl7')">
+<img src="XL7.jpg">
+<div class="card-content">
+<h3>XL7</h3>
+<p>SUV keluarga bergaya sporty dengan kabin luas.</p>
+</div>
+</div>
+
+</section>
+
+<div class="modal" id="modal">
+<div class="modal-content" id="modalContent">
+</div>
+</div>
+
+<footer>
+© 2026 Suzuki Showroom | Sales Consultant Nazriel
+</footer>
+
+<script>
+
+setTimeout(()=>{
+document.getElementById("splash").style.display="none";
+},2500);
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+function showCar(car){
+
+let content = "";
+
+if(car==="fronx"){
+
+content = `
+<span class="close" onclick="closeModal()">&times;</span>
+
+<h1>Suzuki Fronx</h1>
+
+<video controls>
+<source src="Fronx.mp4" type="video/mp4">
+</video>
+
+<div class="sales">
+<h2>PROMO SUZUKI FRONX</h2>
+<p><b>Sales Consultant:</b> Nazriel</p>
+<p><b>WhatsApp:</b> 085887023163</p>
+
+<a href="https://wa.me/6285887023163" target="_blank">
+Chat WhatsApp
+</a>
+</div>
+
+<img src="Fronx.jpg">
+
+<p style="margin-top:20px;line-height:1.8;">
+Suzuki Fronx hadir dengan desain SUV Coupe modern,
+fitur Suzuki Safety Support, tampilan sporty,
+efisiensi bahan bakar yang baik, serta teknologi terkini
+untuk kenyamanan dan keamanan berkendara.
+</p>
+`;
+
+}
+
+if(car==="vitara"){
+
+content = `
+<span class="close" onclick="closeModal()">&times;</span>
+
+<h1>Grand Vitara</h1>
+
+<img src="Grandvitara.jpg">
+
+<p style="margin-top:20px;line-height:1.8;">
+Grand Vitara merupakan SUV premium Suzuki yang
+menggabungkan kemewahan, teknologi hybrid,
+serta kenyamanan berkendara untuk kebutuhan keluarga modern.
+</p>
+`;
+
+}
+
+if(car==="ertiga"){
+
+content = `
+<span class="close" onclick="closeModal()">&times;</span>
+
+<h1>Ertiga</h1>
+
+<img src="Ertiga.jpg">
+
+<p style="margin-top:20px;line-height:1.8;">
+Suzuki Ertiga adalah MPV keluarga yang terkenal
+dengan konsumsi bahan bakar efisien, kabin luas,
+serta biaya perawatan yang terjangkau.
+</p>
+`;
+
+}
+
+if(car==="xl7"){
+
+content = `
+<span class="close" onclick="closeModal()">&times;</span>
+
+<h1>XL7</h1>
+
+<img src="XL7.jpg">
+
+<p style="margin-top:20px;line-height:1.8;">
+Suzuki XL7 menawarkan tampilan SUV yang gagah,
+fitur modern, posisi berkendara nyaman,
+dan ruang kabin yang lega untuk keluarga.
+</p>
+`;
+
+}
+
+document.getElementById("modalContent").innerHTML = content;
+document.getElementById("modal").style.display = "block";
+
+}
+
+window.onclick = function(e){
+if(e.target==document.getElementById("modal")){
+closeModal();
+}
+}
+
+</script>
+
+</body>
+</html>
